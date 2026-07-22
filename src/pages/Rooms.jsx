@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Star, Check, Users, Maximize, BedDouble, Eye, Crown, Sparkles, ShieldCheck, PhoneCall } from 'lucide-react';
+import { Check, Users, Maximize, BedDouble, Crown, ShieldCheck, PhoneCall } from 'lucide-react';
 import MotionReveal from '../components/MotionReveal';
-import TextReveal from '../components/TextReveal';
 import LuxuryImage from '../components/LuxuryImage';
 import MagneticButton from '../components/MagneticButton';
 import { ROOMS_DATA } from '../data/roomsData';

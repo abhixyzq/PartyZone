@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
-import { X, Calendar, Users, Bed, Utensils, PartyPopper, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
+import { X, Bed, Utensils, PartyPopper, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
 import { ROOMS_DATA } from '../data/roomsData';
 
 export default function BookingModal({ isOpen, onClose, initialType = 'room', initialItem = null, showToast }) {
-  if (!isOpen) return null;
-
   const [bookingType, setBookingType] = useState(initialType); // 'room', 'table', 'event'
   const [selectedRoom, setSelectedRoom] = useState(initialItem?.id || ROOMS_DATA[0].id);
   const [checkIn, setCheckIn] = useState('2026-08-01');
@@ -20,6 +18,8 @@ export default function BookingModal({ isOpen, onClose, initialType = 'room', in
   const [phone, setPhone] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  if (!isOpen) return null;
 
   const roomObj = ROOMS_DATA.find(r => r.id === selectedRoom) || ROOMS_DATA[0];
 

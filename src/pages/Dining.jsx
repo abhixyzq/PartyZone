@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Utensils, Sparkles, Wine, Clock, Users, Calendar, ChefHat, Check, Award } from 'lucide-react';
+import { Utensils, ChefHat, Check } from 'lucide-react';
 import MotionReveal from '../components/MotionReveal';
 import LuxuryImage from '../components/LuxuryImage';
 import MagneticButton from '../components/MagneticButton';

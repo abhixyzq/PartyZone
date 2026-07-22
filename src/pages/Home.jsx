@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Crown, Sparkles, ArrowRight, Bed, Utensils, PartyPopper, Check, Star, Shield, Wine, MapPin, Compass } from 'lucide-react';
+import React from 'react';
+import { Crown, Sparkles, ArrowRight, PartyPopper, Star } from 'lucide-react';
 import QuickBookingBar from '../components/QuickBookingBar';
 import TestimonialCarousel from '../components/TestimonialCarousel';
 import MotionReveal from '../components/MotionReveal';

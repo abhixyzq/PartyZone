@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Award, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Award, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export default function Footer({ setActiveTab, onOpenBooking, showToast }) {
   const [email, setEmail] = React.useState('');

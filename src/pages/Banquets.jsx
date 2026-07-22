@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PartyPopper, Users, Sparkles, Calendar, Check, Send, Award, Music, Gift } from 'lucide-react';
+import { PartyPopper, Sparkles, Check, Send } from 'lucide-react';
 import MotionReveal from '../components/MotionReveal';
 import LuxuryImage from '../components/LuxuryImage';
 import MagneticButton from '../components/MagneticButton';
