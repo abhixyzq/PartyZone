@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #141313;
+    --bg-surface: #1c1b1b;
+    --bg-surface-high: #2b2a2a;
+    --gold-primary: #D4AF37;
+    --gold-secondary: #B8860B;
+    --gold-light: #F3E5AB;
+    --gold-dim: #997A15;
+    --text-primary: #e5e2e1;
+    --text-muted: #c4c7c7;
+
+    /* Custom Luxury Easing Curves */
+    --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-cinematic: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    /* Hardware acceleration optimization */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-label {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+/* Hardware Accelerated Motion Rules */
+.gpu-layer {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(20, 19, 19, 0.7);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  transition: border-color 0.5s var(--ease-luxury), box-shadow 0.5s var(--ease-luxury), transform 0.5s var(--ease-luxury);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(212, 175, 55, 0.12);
+  transform: translateY(-4px);
+}
+
+/* Specular Metallic Sheen Sweep for CTAs */
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  transition: left 0.75s var(--ease-luxury);
+}
+
+.shine-sweep:hover::after {
+  left: 125%;
+}
+
+/* Gold Accents & Metallic Gradients */
+.brushed-gold {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8860B 100%);
+  color: #141313;
+  font-weight: 600;
+}
+
+.gold-text-glow {
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF0B8 0%, #D4AF37 50%, #AA7C11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ken Burns Slow Pan Animation */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate(-1%, -1%);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 25s var(--ease-cinematic) infinite alternate;
+}
+
+/* Text Mask Reveal Overflow Container */
+.mask-text-wrapper {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141313;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2a2a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Hide horizontal scrollbar */
+.horizontal-scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.horizontal-scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
