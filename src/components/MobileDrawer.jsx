@@ -19,7 +19,7 @@ export default function MobileDrawer({ isOpen, onClose, activeTab, setActiveTab,
   return (
     <div className="fixed inset-0 z-[100] flex">
       {/* Overlay Backdrop */}
-      <div 
+      <div
         onClick={onClose}
         className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300"
       />
@@ -31,14 +31,19 @@ export default function MobileDrawer({ isOpen, onClose, activeTab, setActiveTab,
           <div className="p-6 border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full border border-[#D4AF37]/50 overflow-hidden shadow-[0_0_12px_rgba(212,175,55,0.4)] bg-black shrink-0">
-                <img src="/logo.png" alt="Hotel Party Zone Logo" className="w-full h-full object-cover" />
+                <img src="/logo.png" alt="The Royal Crown Logo" className="w-full h-full object-cover" />
               </div>
-              <span className="font-serif font-bold text-lg text-[#D4AF37] tracking-wider">
-                HOTEL PARTY ZONE
-              </span>
+              <div>
+                <span className="font-serif font-bold text-base text-[#D4AF37] tracking-wider block">
+                  The Royal Crown
+                </span>
+                <span className="text-[9px] uppercase tracking-wider text-[#c4c7c7] font-semibold block">
+                  Restaurant & Banquet • Hajipur
+                </span>
+              </div>
             </div>
-            <button 
-              onClick={onClose} 
+            <button
+              onClick={onClose}
               className="p-2 text-[#c4c7c7] hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
             >
               <X className="w-6 h-6" />
@@ -54,11 +59,10 @@ export default function MobileDrawer({ isOpen, onClose, activeTab, setActiveTab,
                 <button
                   key={item.id}
                   onClick={() => handleSelect(item.id)}
-                  className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-xl font-label text-sm font-semibold transition-all cursor-pointer ${
-                    isActive
+                  className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-xl font-label text-sm font-semibold transition-all cursor-pointer ${isActive
                       ? 'bg-gradient-to-r from-[#D4AF37]/20 to-[#B8860B]/10 text-[#D4AF37] border border-[#D4AF37]/40 shadow-[0_0_15px_rgba(212,175,55,0.15)]'
                       : 'text-[#e5e2e1] hover:bg-white/5 hover:text-[#D4AF37]'
-                  }`}
+                    }`}
                 >
                   <Icon className={`w-5 h-5 ${isActive ? 'text-[#D4AF37]' : 'text-[#c4c7c7]'}`} />
                   <span>{item.label}</span>

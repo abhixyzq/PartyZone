@@ -14,16 +14,16 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
 
   return (
     <div className="space-y-24 pb-16">
-      
+
       {/* HERO SECTION WITH KEN BURNS */}
       <section className="relative min-h-[95vh] flex items-center justify-center pt-36 pb-24 overflow-hidden">
-        
+
         {/* Background Image with Ken Burns pan */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div className="w-full h-full animate-ken-burns">
             <img
               src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=90"
-              alt="Hotel Party Zone Exterior"
+              alt="The Royal Crown Exterior"
               className="w-full h-full object-cover filter brightness-75 scale-105"
             />
           </div>
@@ -35,32 +35,35 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
 
         {/* Hero Text Content */}
         <div className="relative z-10 max-w-5xl mx-auto px-4 text-center space-y-8">
-          
+
           <MotionReveal delay={0.1}>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 border border-[#D4AF37]/40 backdrop-blur-md">
               <Crown className="w-4 h-4 text-[#D4AF37]" />
               <span className="text-xs font-label uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">
-                The World's Premier Celebration Resort
+                4.1★ RATED RESTAURANT & BANQUET • HAJIPUR
               </span>
             </div>
           </MotionReveal>
 
           <div className="space-y-2">
             <TextReveal
-              text="WHERE OPULENCE MEETS"
+              text="THE ROYAL CROWN"
               className="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white justify-center"
               delay={0.2}
             />
             <TextReveal
-              text="CELEBRATION"
-              className="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight gold-gradient-text gold-text-glow justify-center"
+              text="RESTAURANT & BANQUET"
+              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight gold-gradient-text gold-text-glow justify-center"
               delay={0.4}
             />
           </div>
 
           <MotionReveal delay={0.5}>
-            <p className="text-base sm:text-lg text-white/80 font-serif italic max-w-2xl mx-auto leading-relaxed">
-              Step into a sanctuary of ultra-luxury penthouses, Michelin-caliber dining, and private banquet halls engineered for high-profile memories.
+            <p className="text-base sm:text-lg text-white/90 font-serif italic max-w-2xl mx-auto leading-relaxed">
+              "A culinary jewel nestled in the heart of Hajipur, Bihar."
+            </p>
+            <p className="text-xs sm:text-sm text-[#c4c7c7] font-label max-w-xl mx-auto mt-2">
+              Authentic Chinese, Mughlai, North Indian & Italian Cuisines • Kebab & Biryani Specials • ₹700 for two
             </p>
           </MotionReveal>
 
@@ -102,7 +105,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <div className="glass-card rounded-3xl p-8 sm:p-14 border border-[#D4AF37]/25 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            
+
             <div className="space-y-6">
               <span className="text-xs font-label uppercase tracking-[0.25em] text-[#D4AF37] font-semibold flex items-center gap-2">
                 <Sparkles className="w-4 h-4" /> Heritage of Excellence
@@ -113,7 +116,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
               </h2>
 
               <p className="text-sm sm:text-base text-[#c4c7c7] leading-relaxed font-label">
-                Hotel Party Zone is not merely a destination; it is an architectural masterpiece designed specifically for discerning guests who demand privacy, prestige, and seamless high-end entertainment.
+                The Royal Crown is not merely a destination; it is an architectural masterpiece designed specifically for discerning guests who demand privacy, prestige, and seamless high-end entertainment.
               </p>
 
               <div className="grid grid-cols-2 gap-6 pt-4 border-t border-white/10 font-label">
@@ -142,15 +145,15 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
                   "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80"
                 ], 0)}
               />
-              
+
               {/* Floating Gold Badge */}
               <div className="absolute -bottom-6 -left-6 glass-card p-4 rounded-xl border border-[#D4AF37]/50 flex items-center gap-3 shadow-2xl">
                 <div className="w-10 h-10 rounded-full bg-[#D4AF37] text-[#141313] flex items-center justify-center font-bold">
                   <Crown className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="font-serif font-bold text-sm text-white">Rated #1 Luxury Party Hotel</div>
-                  <div className="text-[11px] text-[#D4AF37] font-label">Beverly Luxury Hospitality Guide</div>
+                  <div className="font-serif font-bold text-sm text-white">4.1★ Top Rated Restaurant & Banquet</div>
+                  <div className="text-[11px] text-[#D4AF37] font-label">110+ Google & 88+ Justdial Reviews</div>
                 </div>
               </div>
             </div>
@@ -186,7 +189,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
           {featuredRooms.map((room, idx) => (
             <MotionReveal key={room.id} delay={idx * 0.1}>
               <div className="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-500 flex flex-col justify-between group h-full">
-                
+
                 <LuxuryImage
                   src={room.image}
                   alt={room.name}
@@ -236,7 +239,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
       {/* BANQUET & CELEBRATIONS PREVIEW */}
       <section className="relative bg-[#0e0e0e] py-20 border-y border-[#D4AF37]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
+
           <MotionReveal>
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-label uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">
@@ -304,7 +307,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <MotionReveal>
           <div className="glass-card rounded-3xl p-8 sm:p-12 border border-[#D4AF37]/30 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            
+
             <LuxuryImage
               src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80"
               alt="24K Golden Tomahawk"

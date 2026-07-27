@@ -21,16 +21,15 @@ export default function Navbar({ activeTab, setActiveTab, onOpenBooking, onOpenD
   ];
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-      scrolled 
-        ? 'bg-[#141313]/92 backdrop-blur-2xl border-b border-[#D4AF37]/25 shadow-[0_10px_30px_rgba(0,0,0,0.7)] py-0' 
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
+        ? 'bg-[#141313]/92 backdrop-blur-2xl border-b border-[#D4AF37]/25 shadow-[0_10px_30px_rgba(0,0,0,0.7)] py-0'
         : 'bg-transparent border-b border-white/10 py-2'
-    }`}>
+      }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        
+
         {/* Left Side: Drawer Toggle & Generated Logo */}
         <div className="flex items-center gap-4">
-          <button 
+          <button
             onClick={onOpenDrawer}
             className="p-2 text-[#D4AF37] hover:bg-[#2b2a2a]/60 rounded-lg lg:hidden transition-colors"
             aria-label="Toggle navigation drawer"
@@ -38,21 +37,21 @@ export default function Navbar({ activeTab, setActiveTab, onOpenBooking, onOpenD
             <Menu className="w-6 h-6" />
           </button>
 
-          <a 
-            href="#home" 
+          <a
+            href="#home"
             onClick={(e) => { e.preventDefault(); setActiveTab('home'); }}
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-3"
           >
-            <div className="w-11 h-11 rounded-full border border-[#D4AF37]/50 overflow-hidden shadow-[0_0_15px_rgba(212,175,55,0.35)] transition-transform duration-500 group-hover:scale-105 bg-black">
-              <img src="/logo.png" alt="Hotel Party Zone Logo" className="w-full h-full object-cover" />
+            <div className="w-11 h-11 rounded-full border border-[#D4AF37]/50 overflow-hidden shadow-[0_0_15px_rgba(212,175,55,0.35)] bg-black">
+              <img src="/logo.png" alt="The Royal Crown Logo" className="w-full h-full object-cover" />
             </div>
 
             <div className="flex flex-col">
-              <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.18em] text-[#D4AF37] group-hover:text-white transition-colors duration-300">
-                HOTEL PARTY ZONE
+              <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.18em] text-[#D4AF37]">
+                The Royal Crown
               </span>
               <span className="text-[9px] tracking-[0.25em] text-[#c4c7c7] font-label uppercase font-medium">
-                Luxury & Celebrations
+                Restaurant & Banquet • Hajipur
               </span>
             </div>
           </a>
@@ -66,11 +65,10 @@ export default function Navbar({ activeTab, setActiveTab, onOpenBooking, onOpenD
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`relative font-label text-xs tracking-[0.15em] uppercase font-semibold transition-all py-2 cursor-pointer ${
-                  isActive
+                className={`relative font-label text-xs tracking-[0.15em] uppercase font-semibold transition-all py-2 cursor-pointer ${isActive
                     ? 'text-[#D4AF37] gold-text-glow'
                     : 'text-[#c4c7c7] hover:text-white'
-                }`}
+                  }`}
               >
                 {item.label}
                 {isActive && (

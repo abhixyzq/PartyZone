@@ -343,7 +343,7 @@ export default function BookingModal({ isOpen, onClose, initialType = 'room', in
                     </label>
                     <input
                       type="tel"
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+91 98765 43210"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       required
@@ -358,7 +358,7 @@ export default function BookingModal({ isOpen, onClose, initialType = 'room', in
                   </label>
                   <input
                     type="email"
-                    placeholder="vip@sterling.com"
+                    placeholder="yourname@gmail.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required

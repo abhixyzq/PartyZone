@@ -18,14 +18,30 @@ export default function Dining({ onOpenBooking, onOpenLightbox }) {
       {/* Header Banner */}
       <MotionReveal className="text-center max-w-3xl mx-auto space-y-4">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/60 border border-[#D4AF37]/40 text-xs font-label uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
-          <Utensils className="w-3.5 h-3.5" /> MICHELIN-INSPIRED GASTRONOMY
+          <Utensils className="w-3.5 h-3.5" /> 4.1★ RATED GASTRONOMY • HAJIPUR
         </span>
         <h1 className="font-serif text-4xl sm:text-6xl font-extrabold text-white">
-          The Golden Tomahawk & Lounge
+          The Royal Crown Dining
         </h1>
         <p className="text-sm sm:text-base text-[#c4c7c7] font-serif italic leading-relaxed">
-          Culinary artistry crafted with 24-karat gold leaf encrusted wagyu, royal caviar blinis, and rare vintage wine pairings served in an enchanting dark ambient setting.
+          "A culinary jewel nestled in the heart of Hajipur, Bihar."
         </p>
+        
+        {/* Quick Info Badges */}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-label">
+          <span className="bg-[#1c1b1b] border border-[#D4AF37]/30 text-[#D4AF37] px-3 py-1 rounded-full">
+            Chinese, Mughlai, North Indian & Italian
+          </span>
+          <span className="bg-[#1c1b1b] border border-white/10 text-white px-3 py-1 rounded-full">
+            Avg. ₹700 for two
+          </span>
+          <span className="bg-[#1c1b1b] border border-white/10 text-emerald-400 px-3 py-1 rounded-full">
+            Open until 11:00 PM
+          </span>
+          <span className="bg-[#1c1b1b] border border-white/10 text-gray-300 px-3 py-1 rounded-full">
+            Home Delivery & Kids Menu
+          </span>
+        </div>
       </MotionReveal>
 
       {/* Menu Filter Tabs */}
@@ -73,7 +89,7 @@ export default function Dining({ onOpenBooking, onOpenLightbox }) {
                       {item.name}
                     </h3>
                     <span className="font-serif text-base font-bold text-[#D4AF37] shrink-0">
-                      ${item.price}
+                      ₹{item.price}
                     </span>
                   </div>
 
