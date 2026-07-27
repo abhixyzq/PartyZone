@@ -53,54 +53,54 @@ export default function Rooms({ onOpenBooking, onOpenLightbox }) {
       </MotionReveal>
 
       {/* Rooms Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div className="grid grid-cols-2 lg:grid-cols-2 gap-3 sm:gap-6 lg:gap-10">
         {filteredRooms.map((room, idx) => (
           <MotionReveal key={room.id} delay={idx * 0.1}>
-            <div className="glass-card rounded-3xl overflow-hidden border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 transition-all duration-400 flex flex-col justify-between group shadow-xl h-full">
+            <div className="glass-card rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 transition-all duration-400 flex flex-col justify-between group shadow-xl h-full">
               
               {/* Image & Gallery Trigger */}
               <LuxuryImage
                 src={room.image}
                 alt={room.name}
-                containerClassName="h-72"
+                containerClassName="h-36 sm:h-56 lg:h-72"
                 onClick={() => onOpenLightbox(room.gallery || [room.image], 0)}
               />
 
               {/* Room Specs & Details */}
-              <div className="p-6 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                    <h3 className="font-serif text-2xl font-bold text-white group-hover:text-[#D4AF37] transition-colors">
+              <div className="p-3 sm:p-6 lg:p-8 space-y-3 sm:space-y-6 flex-1 flex flex-col justify-between">
+                <div className="space-y-2 sm:space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-2 sm:pb-4 gap-1">
+                    <h3 className="font-serif text-sm sm:text-2xl font-bold text-white group-hover:text-[#D4AF37] transition-colors line-clamp-1 sm:line-clamp-none">
                       {room.name}
                     </h3>
-                    <div className="text-right">
-                      <span className="font-serif text-3xl font-extrabold text-[#D4AF37]">₹{room.price}</span>
-                      <span className="block text-[11px] text-gray-400 font-label">{room.period}</span>
+                    <div className="text-left sm:text-right">
+                      <span className="font-serif text-base sm:text-3xl font-extrabold text-[#D4AF37]">₹{room.price}</span>
+                      <span className="inline-block sm:block text-[9px] sm:text-[11px] text-gray-400 font-label ml-1 sm:ml-0">{room.period}</span>
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#c4c7c7] font-label leading-relaxed">
+                  <p className="text-[10px] sm:text-sm text-[#c4c7c7] font-label leading-relaxed line-clamp-2 sm:line-clamp-none">
                     {room.description}
                   </p>
 
                   {/* Key Attributes */}
-                  <div className="grid grid-cols-3 gap-2 py-3 bg-[#141313] rounded-xl border border-white/10 text-center text-xs font-label">
-                    <div className="p-2">
-                      <Maximize className="w-4 h-4 text-[#D4AF37] mx-auto mb-1" />
-                      <span className="text-gray-300 block font-semibold">{room.size}</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2 p-1.5 sm:p-2 bg-[#141313] rounded-lg sm:rounded-xl border border-white/10 text-center text-[9px] sm:text-xs font-label">
+                    <div className="p-1 sm:p-2 flex sm:flex-col items-center justify-center gap-1">
+                      <Maximize className="w-3 h-3 sm:w-4 sm:h-4 text-[#D4AF37] shrink-0" />
+                      <span className="text-gray-300 block font-semibold truncate">{room.size}</span>
                     </div>
-                    <div className="p-2 border-x border-white/10">
-                      <Users className="w-4 h-4 text-[#D4AF37] mx-auto mb-1" />
-                      <span className="text-gray-300 block font-semibold">{room.capacity}</span>
+                    <div className="p-1 sm:p-2 sm:border-x border-white/10 flex sm:flex-col items-center justify-center gap-1">
+                      <Users className="w-3 h-3 sm:w-4 sm:h-4 text-[#D4AF37] shrink-0" />
+                      <span className="text-gray-300 block font-semibold truncate">{room.capacity}</span>
                     </div>
-                    <div className="p-2">
-                      <BedDouble className="w-4 h-4 text-[#D4AF37] mx-auto mb-1" />
+                    <div className="p-1 sm:p-2 flex sm:flex-col items-center justify-center gap-1">
+                      <BedDouble className="w-3 h-3 sm:w-4 sm:h-4 text-[#D4AF37] shrink-0" />
                       <span className="text-gray-300 block font-semibold truncate">{room.bed}</span>
                     </div>
                   </div>
 
-                  {/* Amenities List */}
-                  <div className="space-y-2">
+                  {/* Amenities List - Visible on larger screens for space */}
+                  <div className="hidden sm:block space-y-2">
                     <span className="text-[11px] font-label uppercase tracking-widest text-[#D4AF37] font-semibold">
                       Room Amenities Included:
                     </span>
@@ -116,13 +116,13 @@ export default function Rooms({ onOpenBooking, onOpenLightbox }) {
                 </div>
 
                 {/* Action Button */}
-                <div className="pt-4 border-t border-white/10">
+                <div className="pt-2 sm:pt-4 border-t border-white/10">
                   <MagneticButton
                     onClick={() => onOpenBooking('room', room)}
                     variant="gold"
-                    className="w-full py-3.5"
+                    className="w-full py-2 sm:py-3.5 text-[10px] sm:text-xs px-2 sm:px-7"
                   >
-                    RESERVE ROOM
+                    RESERVE
                   </MagneticButton>
                 </div>
 

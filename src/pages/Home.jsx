@@ -9,6 +9,9 @@ import MagneticButton from '../components/MagneticButton';
 import AnimatedCounter from '../components/AnimatedCounter';
 import { ROOMS_DATA } from '../data/roomsData';
 
+import cover1 from '../assets/cover1.png';
+import cover2 from '../assets/cover2.png';
+
 export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
   const featuredRooms = ROOMS_DATA.slice(0, 3);
 
@@ -16,18 +19,18 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
     <div className="space-y-24 pb-16">
 
       {/* HERO SECTION WITH KEN BURNS */}
-      <section className="relative min-h-[95vh] flex items-center justify-center pt-36 pb-24 overflow-hidden">
+      <section className="relative min-h-[95vh] flex items-center justify-center pt-36 pb-24 overflow-hidden dark-overlay-section">
 
         {/* Background Image with Ken Burns pan */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div className="w-full h-full animate-ken-burns">
             <img
-              src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=90"
+              src={cover1}
               alt="The Royal Crown Exterior"
-              className="w-full h-full object-cover filter brightness-75 scale-105"
+              className="w-full h-full object-cover filter brightness-85 scale-105"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141313] via-[#141313]/60 to-black/70" />
+          <div className="absolute inset-0 hero-gradient-overlay" />
         </div>
 
         {/* Ambient Gold Light Layer */}
@@ -45,24 +48,24 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
             </div>
           </MotionReveal>
 
-          <div className="space-y-2">
+          <div className="space-y-3">
             <TextReveal
               text="THE ROYAL CROWN"
-              className="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white justify-center"
+              className="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)] justify-center"
               delay={0.2}
             />
             <TextReveal
               text="RESTAURANT & BANQUET"
-              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight gold-gradient-text gold-text-glow justify-center"
+              className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight gold-gradient-text gold-text-glow drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] justify-center"
               delay={0.4}
             />
           </div>
 
           <MotionReveal delay={0.5}>
-            <p className="text-base sm:text-lg text-white/90 font-serif italic max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-white font-serif italic max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               "A culinary jewel nestled in the heart of Hajipur, Bihar."
             </p>
-            <p className="text-xs sm:text-sm text-[#c4c7c7] font-label max-w-xl mx-auto mt-2">
+            <p className="text-xs sm:text-sm text-gray-200 font-label max-w-xl mx-auto mt-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               Authentic Chinese, Mughlai, North Indian & Italian Cuisines • Kebab & Biryani Specials • ₹700 for two
             </p>
           </MotionReveal>
@@ -75,7 +78,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
                 className="w-full sm:w-auto"
               >
                 <span className="flex items-center gap-3">
-                  <span>RESERVE SUITE NOW</span>
+                  <span>RESERVE ROOM NOW</span>
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </MagneticButton>
@@ -112,11 +115,11 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
               </span>
 
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-                An Exclusive Haven for <span className="gold-gradient-text">High-Profile Celebrations</span>
+                Hajipur's Premier Destination for <span className="gold-gradient-text">Grand Celebrations & Dining</span>
               </h2>
 
               <p className="text-sm sm:text-base text-[#c4c7c7] leading-relaxed font-label">
-                The Royal Crown is not merely a destination; it is an architectural masterpiece designed specifically for discerning guests who demand privacy, prestige, and seamless high-end entertainment.
+                The Royal Crown is Hajipur's favorite multi-cuisine restaurant and celebration venue. Located at Lower Dakbunglow Road, we offer comfortable AC rooms, authentic Chinese, Mughlai & North Indian delicacies, and a grand banquet hall for weddings & special events.
               </p>
 
               <div className="grid grid-cols-2 gap-6 pt-4 border-t border-white/10 font-label">
@@ -185,46 +188,46 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
           </div>
         </MotionReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-8">
           {featuredRooms.map((room, idx) => (
             <MotionReveal key={room.id} delay={idx * 0.1}>
-              <div className="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-500 flex flex-col justify-between group h-full">
+              <div className="glass-card rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-500 flex flex-col justify-between group h-full">
 
                 <LuxuryImage
                   src={room.image}
                   alt={room.name}
-                  containerClassName="h-60"
+                  containerClassName="h-32 sm:h-60"
                   onClick={() => onOpenLightbox(room.gallery || [room.image], 0)}
                 />
 
-                <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs text-[#c4c7c7] font-label">
-                      <span>{room.size}</span>
-                      <span className="flex items-center gap-1 text-[#D4AF37]">
-                        <Star className="w-3.5 h-3.5 fill-[#D4AF37]" /> {room.rating}
+                <div className="p-3 sm:p-6 space-y-2 sm:space-y-4 flex-1 flex flex-col justify-between">
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <div className="flex items-center justify-between text-[9px] sm:text-xs text-[#c4c7c7] font-label">
+                      <span className="truncate">{room.size}</span>
+                      <span className="flex items-center gap-1 text-[#D4AF37] shrink-0">
+                        <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-[#D4AF37]" /> {room.rating}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-xl font-bold text-white group-hover:text-[#D4AF37] transition-colors">
+                    <h3 className="font-serif text-xs sm:text-xl font-bold text-white group-hover:text-[#D4AF37] transition-colors line-clamp-1 sm:line-clamp-none">
                       {room.name}
                     </h3>
 
-                    <p className="text-xs text-[#c4c7c7] font-label line-clamp-2 leading-relaxed">
+                    <p className="text-[10px] sm:text-xs text-[#c4c7c7] font-label line-clamp-2 leading-relaxed">
                       {room.description}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                  <div className="pt-2 sm:pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                     <div>
-                      <span className="font-serif text-2xl font-bold text-[#D4AF37]">₹{room.price}</span>
-                      <span className="text-[11px] text-gray-400 font-label ml-1">/ night</span>
+                      <span className="font-serif text-sm sm:text-2xl font-bold text-[#D4AF37]">₹{room.price}</span>
+                      <span className="text-[9px] sm:text-[11px] text-gray-400 font-label ml-0.5 sm:ml-1">/ night</span>
                     </div>
 
                     <MagneticButton
                       onClick={() => onOpenBooking('room', room)}
                       variant="gold"
-                      className="px-4 py-2 text-[11px]"
+                      className="px-2 sm:px-4 py-1.5 sm:py-2 text-[9px] sm:text-[11px]"
                     >
                       Reserve
                     </MagneticButton>
@@ -256,9 +259,9 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <MotionReveal delay={0.1}>
-              <div className="relative rounded-2xl overflow-hidden border border-white/10 group h-[380px]">
+              <div className="relative rounded-2xl overflow-hidden border border-white/10 group h-[380px] dark-overlay-card">
                 <LuxuryImage
-                  src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80"
+                  src={cover2}
                   alt="Grand Banquet Hall"
                   containerClassName="h-full"
                 />
@@ -278,7 +281,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
             </MotionReveal>
 
             <MotionReveal delay={0.2}>
-              <div className="relative rounded-2xl overflow-hidden border border-white/10 group h-[380px]">
+              <div className="relative rounded-2xl overflow-hidden border border-white/10 group h-[380px] dark-overlay-card">
                 <LuxuryImage
                   src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80"
                   alt="Celebration Lawn"

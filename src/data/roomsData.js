@@ -1,10 +1,10 @@
 export const ROOMS_DATA = [
   {
     id: "deluxe-room",
-    name: "Deluxe AC Room",
+    name: "Deluxe Room",
     category: "deluxe",
     tag: "POPULAR",
-    price: 1500,
+    price: "1,800",
     period: "per night",
     rating: 4.8,
     reviewsCount: 142,
@@ -18,54 +18,20 @@ export const ROOMS_DATA = [
       "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80"
     ],
-    description: "Comfortable and well-appointed Deluxe AC room featuring a cozy King bed, modern bathroom, flat-screen TV, and prompt room service.",
+    description: "Comfortable air-conditioned room with modern amenities, ideal for family stays and short visits.",
     amenities: [
-      "Air Conditioning (AC)",
-      "Flat-Screen LED TV",
-      "Free High-Speed Wi-Fi",
-      "24/7 Hot & Cold Water",
-      "24/7 Room Service",
-      "Complimentary Water Bottles",
-      "Clean En-Suite Bathroom",
-      "Daily Housekeeping"
+      "AC",
+      "Flat-screen TV",
+      "Hot & Cold Water",
+      "Free Wi-Fi"
     ]
   },
   {
-    id: "executive-room",
-    name: "Executive AC Room",
-    category: "executive",
-    tag: "RECOMMENDED",
-    price: 2000,
-    period: "per night",
-    rating: 4.9,
-    reviewsCount: 98,
-    size: "350 sq ft",
-    capacity: "2 Guests",
-    bed: "Premium King Bed",
-    view: "Main Road View",
-    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80"
-    ],
-    description: "Spacious Executive AC room designed for corporate guests and couples seeking extra comfort, featuring a work desk, seating area, and premium bedding.",
-    amenities: [
-      "Split Air Conditioning",
-      "Smart Flat-Screen LED TV",
-      "High-Speed Wi-Fi & Work Desk",
-      "24/7 Hot & Cold Running Water",
-      "In-Room Dining Service",
-      "Electric Kettle & Tea/Coffee Set",
-      "Modern Western Bathroom",
-      "Complimentary Toiletries"
-    ]
-  },
-  {
-    id: "family-room",
-    name: "AC Family Room",
+    id: "family-suite",
+    name: "Family Suite",
     category: "family",
     tag: "FAMILY CHOICE",
-    price: 2500,
+    price: "2,500",
     period: "per night",
     rating: 4.85,
     reviewsCount: 110,
@@ -79,24 +45,46 @@ export const ROOMS_DATA = [
       "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80"
     ],
-    description: "Ideal for family stays and small groups traveling together. Equipped with two comfortable double beds, extra seating, and all essential amenities.",
+    description: "Spacious suite suitable for families or small groups attending events at the banquet hall.",
     amenities: [
-      "Powerful AC Unit",
-      "Large LED TV with Satellite Channels",
-      "Free High-Speed Wi-Fi",
-      "24/7 Hot & Cold Water",
-      "Generous Closet & Storage Space",
-      "Family Room Service & Dining",
-      "Attached Clean Bathroom",
-      "Secure Parking Space"
+      "AC",
+      "TV",
+      "Extra Bed on Request",
+      "Room Service"
     ]
   },
   {
-    id: "royal-suite",
-    name: "Royal Family Suite",
+    id: "executive-room",
+    name: "Executive Room",
+    category: "executive",
+    tag: "RECOMMENDED",
+    price: "2,200",
+    period: "per night",
+    rating: 4.9,
+    reviewsCount: 98,
+    size: "350 sq ft",
+    capacity: "2 Guests",
+    bed: "Premium King Bed",
+    view: "Main Road View",
+    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80"
+    ],
+    description: "Well-appointed room with work desk, ideal for business travelers visiting Hajipur.",
+    amenities: [
+      "AC",
+      "Wi-Fi",
+      "Work Desk",
+      "TV"
+    ]
+  },
+  {
+    id: "premium-ac-room",
+    name: "Premium AC Room",
     category: "family",
     tag: "PREMIUM SUITE",
-    price: 2800,
+    price: "2,800",
     period: "per night",
     rating: 4.9,
     reviewsCount: 85,
@@ -109,16 +97,13 @@ export const ROOMS_DATA = [
       "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80"
     ],
-    description: "Our top room offering with an attached living area, premium furnishings, split AC, and dedicated room service for a relaxing stay in Hajipur.",
+    description: "Our best room with premium furnishing and additional privacy, close to the banquet hall.",
     amenities: [
-      "Separate Living & Sofa Area",
-      "Split Air Conditioning",
-      "43-inch Smart LED TV",
-      "Free High-Speed Wi-Fi",
-      "24/7 Hot Water & Power Backup",
-      "Tea/Coffee Maker & Mineral Water",
-      "Spacious Modern Bathroom",
-      "Daily Room Cleaning"
+      "AC",
+      "TV",
+      "Premium Bedding",
+      "Room Service"
     ]
   }
 ];
+

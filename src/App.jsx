@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import MobileDrawer from './components/MobileDrawer';
 import Footer from './components/Footer';
@@ -12,9 +12,43 @@ import Dining from './pages/Dining';
 import Banquets from './pages/Banquets';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home');
+  // Initialize activeTab from window.location.hash or fallback to 'home'
+  const [activeTab, setActiveTab] = useState(() => {
+    const hash = window.location.hash.replace('#', '');
+    return ['home', 'rooms', 'dining', 'banquets'].includes(hash) ? hash : 'home';
+  });
+
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  
+
+  // Scroll to top of page whenever activeTab changes & sync URL hash
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (window.location.hash !== `#${activeTab}`) {
+      window.history.replaceState(null, '', `#${activeTab}`);
+    }
+  }, [activeTab]);
+
+  // Handle browser back/forward and hash changes
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['home', 'rooms', 'dining', 'banquets'].includes(hash)) {
+        setActiveTab(hash);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // Ensure scroll is at top on fresh page load/reload
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
   // Booking Modal State
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [bookingType, setBookingType] = useState('room');
@@ -45,7 +79,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#141313] text-[#e5e2e1] flex flex-col justify-between selection:bg-[#D4AF37] selection:text-[#141313]">
+    <div className="min-h-screen bg-[#141313] text-[#e5e2e1] flex flex-col justify-between selection:bg-[#D4AF37] selection:text-[#141313] transition-colors duration-400">
       
       {/* Top Navbar */}
       <Navbar
@@ -131,3 +165,4 @@ export default function App() {
     </div>
   );
 }
+

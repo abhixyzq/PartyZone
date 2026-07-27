@@ -25,7 +25,7 @@ export default function MobileDrawer({ isOpen, onClose, activeTab, setActiveTab,
       />
 
       {/* Drawer Content */}
-      <aside className="relative w-80 max-w-[85vw] bg-[#1c1b1b] border-r border-[#D4AF37]/30 flex flex-col justify-between shadow-2xl z-10 animate-fade-in">
+      <aside className="relative w-80 max-w-[85vw] h-full max-h-screen bg-[#1c1b1b] border-r border-[#D4AF37]/30 flex flex-col justify-between shadow-2xl z-10 animate-fade-in overflow-y-auto">
         <div>
           {/* Header */}
           <div className="p-6 border-b border-white/10 flex items-center justify-between">

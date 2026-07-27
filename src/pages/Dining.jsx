@@ -62,47 +62,47 @@ export default function Dining({ onOpenBooking, onOpenLightbox }) {
       </MotionReveal>
 
       {/* Menu Items Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         {filteredItems.map((item, idx) => (
           <MotionReveal key={item.id} delay={idx * 0.08}>
-            <div className="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col justify-between group shadow-lg h-full">
+            <div className="glass-card rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col justify-between group shadow-lg h-full">
               
               <LuxuryImage
                 src={item.image}
                 alt={item.name}
-                containerClassName="h-48"
+                containerClassName="h-28 sm:h-48"
                 onClick={() => onOpenLightbox([item.image], 0)}
               />
 
-              <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                <div className="space-y-2">
-                  <div className="flex flex-wrap gap-1.5">
+              <div className="p-2.5 sm:p-5 space-y-2 sm:space-y-3 flex-1 flex flex-col justify-between">
+                <div className="space-y-1.5 sm:space-y-2">
+                  <div className="flex flex-wrap gap-1">
                     {item.tags.map((tag, i) => (
-                      <span key={i} className="text-[10px] font-label uppercase tracking-wider font-semibold text-[#D4AF37] bg-[#141313] px-2 py-0.5 rounded border border-[#D4AF37]/30">
+                      <span key={i} className="text-[8px] sm:text-[10px] font-label uppercase tracking-wider font-semibold text-[#D4AF37] bg-[#141313] px-1.5 py-0.5 rounded border border-[#D4AF37]/30">
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-serif text-lg font-bold text-white group-hover:text-[#D4AF37] transition-colors">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-0.5 sm:gap-2">
+                    <h3 className="font-serif text-xs sm:text-lg font-bold text-white group-hover:text-[#D4AF37] transition-colors line-clamp-1 sm:line-clamp-none">
                       {item.name}
                     </h3>
-                    <span className="font-serif text-base font-bold text-[#D4AF37] shrink-0">
+                    <span className="font-serif text-xs sm:text-base font-bold text-[#D4AF37] shrink-0">
                       ₹{item.price}
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#c4c7c7] font-label line-clamp-3 leading-relaxed">
+                  <p className="text-[10px] sm:text-xs text-[#c4c7c7] font-label line-clamp-2 sm:line-clamp-3 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/10">
+                <div className="pt-2 sm:pt-3 border-t border-white/10">
                   <MagneticButton
                     onClick={() => onOpenBooking('table')}
                     variant="dark"
-                    className="w-full py-2 text-[11px]"
+                    className="w-full py-1.5 sm:py-2 text-[9px] sm:text-[11px] px-1.5 sm:px-7"
                   >
                     Order At Table
                   </MagneticButton>

@@ -22,35 +22,35 @@ export default function Navbar({ activeTab, setActiveTab, onOpenBooking, onOpenD
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-        ? 'bg-[#141313]/92 backdrop-blur-2xl border-b border-[#D4AF37]/25 shadow-[0_10px_30px_rgba(0,0,0,0.7)] py-0'
-        : 'bg-transparent border-b border-white/10 py-2'
+        ? 'scrolled bg-[#141313]/95 backdrop-blur-2xl border-b border-[#D4AF37]/25 shadow-[0_10px_30px_rgba(0,0,0,0.7)] py-0'
+        : 'bg-transparent border-b border-white/10 py-1 sm:py-2'
       }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
 
         {/* Left Side: Drawer Toggle & Generated Logo */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0">
           <button
             onClick={onOpenDrawer}
-            className="p-2 text-[#D4AF37] hover:bg-[#2b2a2a]/60 rounded-lg lg:hidden transition-colors"
+            className="p-1.5 sm:p-2 text-[#D4AF37] hover:bg-[#2b2a2a]/60 rounded-lg lg:hidden transition-colors shrink-0 cursor-pointer"
             aria-label="Toggle navigation drawer"
           >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); setActiveTab('home'); }}
-            className="flex items-center gap-3"
+            className="flex items-center gap-2 sm:gap-3 min-w-0"
           >
-            <div className="w-11 h-11 rounded-full border border-[#D4AF37]/50 overflow-hidden shadow-[0_0_15px_rgba(212,175,55,0.35)] bg-black">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[#D4AF37]/50 overflow-hidden shadow-[0_0_15px_rgba(212,175,55,0.35)] bg-black shrink-0">
               <img src="/logo.png" alt="The Royal Crown Logo" className="w-full h-full object-cover" />
             </div>
 
-            <div className="flex flex-col">
-              <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.18em] text-[#D4AF37]">
+            <div className="flex flex-col min-w-0">
+              <span className="font-serif text-sm sm:text-xl font-bold tracking-wider sm:tracking-[0.18em] text-[#D4AF37] truncate">
                 The Royal Crown
               </span>
-              <span className="text-[9px] tracking-[0.25em] text-[#c4c7c7] font-label uppercase font-medium">
+              <span className="text-[8px] sm:text-[9px] tracking-wider sm:tracking-[0.25em] text-[#c4c7c7] font-label uppercase font-medium truncate">
                 Restaurant & Banquet • Hajipur
               </span>
             </div>
@@ -65,9 +65,9 @@ export default function Navbar({ activeTab, setActiveTab, onOpenBooking, onOpenD
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`relative font-label text-xs tracking-[0.15em] uppercase font-semibold transition-all py-2 cursor-pointer ${isActive
-                    ? 'text-[#D4AF37] gold-text-glow'
-                    : 'text-[#c4c7c7] hover:text-white'
+                className={`relative font-label text-xs tracking-[0.15em] uppercase font-semibold transition-all py-2 cursor-pointer nav-item-link ${isActive
+                    ? 'text-[#D4AF37] gold-text-glow active-nav-link'
+                    : 'text-white/90 hover:text-[#D4AF37] inactive-nav-link'
                   }`}
               >
                 {item.label}
@@ -80,7 +80,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenBooking, onOpenD
         </nav>
 
         {/* Right Side Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           <a
             href="tel:+18005557278"
             className="hidden sm:flex items-center gap-2 text-xs font-label font-medium text-[#c4c7c7] hover:text-[#D4AF37] transition-colors px-3.5 py-2 rounded-full border border-white/10 hover:border-[#D4AF37]/40"
@@ -89,9 +89,9 @@ export default function Navbar({ activeTab, setActiveTab, onOpenBooking, onOpenD
             <span>VIP Concierge</span>
           </a>
 
-          <MagneticButton onClick={() => onOpenBooking()} variant="gold">
-            <span className="flex items-center gap-2">
-              <CalendarCheck className="w-4 h-4" />
+          <MagneticButton onClick={() => onOpenBooking()} variant="gold" className="px-3 sm:px-7 py-2 sm:py-3.5 text-[10px] sm:text-xs">
+            <span className="flex items-center gap-1.5 sm:gap-2">
+              <CalendarCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>RESERVE</span>
             </span>
           </MagneticButton>

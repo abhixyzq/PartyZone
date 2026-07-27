@@ -11,6 +11,8 @@
     --gold-dim: #997A15;
     --text-primary: #e5e2e1;
     --text-muted: #c4c7c7;
+    --card-bg: rgba(20, 19, 19, 0.7);
+    --card-border: rgba(212, 175, 55, 0.16);
 
     /* Custom Luxury Easing Curves */
     --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
@@ -22,6 +24,7 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
     /* Hardware acceleration optimization */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -44,17 +47,46 @@
 
 /* Glassmorphism Cards */
 .glass-card {
-  background: rgba(20, 19, 19, 0.7);
+  background: var(--card-bg, rgba(20, 19, 19, 0.7));
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(212, 175, 55, 0.16);
-  transition: border-color 0.5s var(--ease-luxury), box-shadow 0.5s var(--ease-luxury), transform 0.5s var(--ease-luxury);
+  border: 1px solid var(--card-border, rgba(212, 175, 55, 0.16));
+  transition: border-color 0.5s var(--ease-luxury), box-shadow 0.5s var(--ease-luxury), transform 0.5s var(--ease-luxury), background-color 0.4s ease;
 }
 
 .glass-card-hover:hover {
   border-color: rgba(212, 175, 55, 0.45);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(212, 175, 55, 0.12);
   transform: translateY(-4px);
+}
+
+/* Hero Professional Overlay */
+.hero-gradient-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(20, 19, 19, 0.75) 88%,
+    #141313 100%
+  );
+}
+
+/* Protection for Dark Overlay Sections & Cards */
+.dark-overlay-section .text-white,
+.dark-overlay-card .text-white {
+  color: #FFFFFF !important;
+}
+
+.dark-overlay-section .text-\[\#c4c7c7\],
+.dark-overlay-card .text-\[\#c4c7c7\] {
+  color: #e5e2e1 !important;
+}
+
+.dark-overlay-section .gold-gradient-text,
+.dark-overlay-card .gold-gradient-text {
+  background: linear-gradient(135deg, #FFF0B8 0%, #D4AF37 50%, #AA7C11 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
 }
 
 /* Specular Metallic Sheen Sweep for CTAs */
@@ -95,8 +127,18 @@
   text-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
 }
 
+.royal-light .gold-text-glow {
+  text-shadow: 0 0 15px rgba(184, 134, 11, 0.25);
+}
+
 .gold-gradient-text {
   background: linear-gradient(135deg, #FFF0B8 0%, #D4AF37 50%, #AA7C11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.royal-light .gold-gradient-text {
+  background: linear-gradient(135deg, #B8860B 0%, #8B6508 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -143,6 +185,18 @@
   background: #D4AF37;
 }
 
+.royal-light ::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+.royal-light ::-webkit-scrollbar-thumb {
+  background: #E0D7C3;
+}
+
+.royal-light ::-webkit-scrollbar-thumb:hover {
+  background: #B8860B;
+}
+
 /* Hide horizontal scrollbar */
 .horizontal-scroll-hide::-webkit-scrollbar {
   display: none;
@@ -151,3 +205,4 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
