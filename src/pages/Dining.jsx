@@ -113,49 +113,49 @@ export default function Dining({ onOpenBooking, onOpenLightbox }) {
         ))}
       </div>
 
-      {/* Chef's Special Feature & Sommelier Section */}
+      {/* Group Dining & Party Orders Section */}
       <MotionReveal delay={0.2}>
         <div className="glass-card rounded-3xl p-8 sm:p-12 border border-[#D4AF37]/40 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center bg-gradient-to-r from-[#1c1b1b] to-[#141313]">
           <div className="space-y-6">
             <span className="text-xs font-label uppercase tracking-[0.25em] text-[#D4AF37] font-bold flex items-center gap-2">
-              <ChefHat className="w-4 h-4" /> MASTER SOMMELIER & CHEF TABLE
+              <ChefHat className="w-4 h-4" /> FAMILY & GROUP PARTY DINING
             </span>
 
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-              Private Sommelier & Cellar Tastings
+              Group Dining, Family Meals & Party Orders
             </h2>
 
             <p className="text-sm text-[#c4c7c7] font-label leading-relaxed">
-              Reserve our subterranean wine vault featuring over 1,200 rare vintages, including 1947 Chateau Cheval Blanc and Dom Pérignon P2. Accompanied by a 7-course blind tasting menu curated by Chef Antoine Laurent.
+              Planning a family gathering, birthday dinner, or office party in Hajipur? Enjoy our comfortable AC dining space, authentic Chinese, Mughlai & North Indian delicacies, and quick home delivery.
             </p>
 
             <div className="space-y-2 text-xs text-gray-300 font-label">
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-[#D4AF37]" />
-                <span>Private Vault seating for up to 12 guests</span>
+                <span>Spacious AC dining seating for family & large groups</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-[#D4AF37]" />
-                <span>Personal Master Sommelier presentation</span>
+                <span>Special Kebab, Biryani & Chinese combo platters</span>
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-[#D4AF37]" />
-                <span>Customized menu printed on 24K gold foil paper</span>
+                <span>Fast home delivery & takeaway service across Hajipur</span>
               </div>
             </div>
 
             <div>
               <MagneticButton onClick={() => onOpenBooking('table')} variant="gold">
-                RESERVE WINE VAULT EXPERIENCE
+                RESERVE FAMILY TABLE
               </MagneticButton>
             </div>
           </div>
 
           <LuxuryImage
-            src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80"
-            alt="Wine Cellar Tasting"
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+            alt="Family Dining Experience"
             containerClassName="h-[340px] rounded-2xl border border-[#D4AF37]/30"
-            onClick={() => onOpenLightbox(["https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80"], 0)}
+            onClick={() => onOpenLightbox(["https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80"], 0)}
           />
         </div>
       </MotionReveal>

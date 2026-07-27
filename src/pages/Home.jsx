@@ -124,13 +124,13 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
                   <div className="font-serif text-3xl font-bold text-[#D4AF37]">
                     <AnimatedCounter to={24} suffix="/7" />
                   </div>
-                  <div className="text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">Personal Butler Service</div>
+                  <div className="text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">Room & Table Service</div>
                 </div>
                 <div>
                   <div className="font-serif text-3xl font-bold text-[#D4AF37]">
                     <AnimatedCounter to={100} suffix="%" />
                   </div>
-                  <div className="text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">Sound-Proofed Suites</div>
+                  <div className="text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">AC Rooms & Banquet</div>
                 </div>
               </div>
             </div>
@@ -138,7 +138,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
             <div className="relative">
               <LuxuryImage
                 src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80"
-                alt="Penthouse Interior"
+                alt="Deluxe Room Interior"
                 containerClassName="rounded-2xl border-2 border-[#D4AF37]/30 shadow-2xl h-[400px]"
                 onClick={() => onOpenLightbox([
                   "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80",
@@ -171,7 +171,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
                 ACCOMMODATIONS
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-                Luxury Penthouses & Celebration Suites
+                Comfortable AC Rooms & Family Suites
               </h2>
             </div>
 
@@ -179,7 +179,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
               onClick={() => setActiveTab('rooms')}
               className="flex items-center gap-2 text-xs font-label uppercase font-bold tracking-widest text-[#D4AF37] hover:text-white transition-colors cursor-pointer"
             >
-              <span>View All Accommodations</span>
+              <span>View All Rooms</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -217,7 +217,7 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
 
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <div>
-                      <span className="font-serif text-2xl font-bold text-[#D4AF37]">${room.price}</span>
+                      <span className="font-serif text-2xl font-bold text-[#D4AF37]">₹{room.price}</span>
                       <span className="text-[11px] text-gray-400 font-label ml-1">/ night</span>
                     </div>
 
@@ -243,13 +243,13 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
           <MotionReveal>
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-xs font-label uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">
-                GRAND BALLROOMS & LAWNS
+                GRAND BANQUETS & CELEBRATION LAWN
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold text-white">
                 Host Unforgettable Celebrations
               </h2>
               <p className="text-sm text-[#c4c7c7] font-label leading-relaxed">
-                From high-profile celebrity wedding receptions to executive awards galas, our venues accommodate up to <AnimatedCounter to={800} /> guests with concert audio and custom staging.
+                From grand wedding receptions to birthday parties and family galas, our banquet hall accommodates up to <AnimatedCounter to={800} /> guests with quality audio and custom stage decor in Hajipur.
               </p>
             </div>
           </MotionReveal>
@@ -259,15 +259,15 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
               <div className="relative rounded-2xl overflow-hidden border border-white/10 group h-[380px]">
                 <LuxuryImage
                   src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80"
-                  alt="Imperial Ballroom"
+                  alt="Grand Banquet Hall"
                   containerClassName="h-full"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-8 flex flex-col justify-end space-y-3 pointer-events-none">
                   <span className="text-xs font-label text-[#D4AF37] uppercase tracking-widest font-bold">
                     Up to 800 Guests
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-white">The Imperial Grand Ballroom</h3>
-                  <p className="text-xs text-[#c4c7c7] font-label">Crystal chandeliers, motorized projection screens, and private bridal suite.</p>
+                  <h3 className="font-serif text-2xl font-bold text-white">The Royal Crown Grand Banquet</h3>
+                  <p className="text-xs text-[#c4c7c7] font-label">Royal lighting, motorized screens, AC comfort, and dedicated catering kitchen.</p>
                   <div className="pointer-events-auto pt-2">
                     <MagneticButton onClick={() => setActiveTab('banquets')} variant="gold">
                       Inquire Venue
@@ -281,15 +281,15 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
               <div className="relative rounded-2xl overflow-hidden border border-white/10 group h-[380px]">
                 <LuxuryImage
                   src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=80"
-                  alt="Poolside Lawn"
+                  alt="Celebration Lawn"
                   containerClassName="h-full"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-8 flex flex-col justify-end space-y-3 pointer-events-none">
                   <span className="text-xs font-label text-[#D4AF37] uppercase tracking-widest font-bold">
                     Up to 500 Guests
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-white">Celestial Poolside Garden Lawn</h3>
-                  <p className="text-xs text-[#c4c7c7] font-label">Open-air venue lit by fairy lights, fire bowls, and glowing pool deck.</p>
+                  <h3 className="font-serif text-2xl font-bold text-white">Royal Celebration Garden Lawn</h3>
+                  <p className="text-xs text-[#c4c7c7] font-label">Open-air venue lit by decorative lights for evening receptions and parties.</p>
                   <div className="pointer-events-auto pt-2">
                     <MagneticButton onClick={() => setActiveTab('banquets')} variant="gold">
                       Inquire Venue
@@ -309,23 +309,23 @@ export default function Home({ setActiveTab, onOpenBooking, onOpenLightbox }) {
           <div className="glass-card rounded-3xl p-8 sm:p-12 border border-[#D4AF37]/30 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
             <LuxuryImage
-              src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80"
-              alt="24K Golden Tomahawk"
+              src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
+              alt="Mutton Dum Biryani"
               containerClassName="h-[360px] rounded-2xl border border-white/20"
-              onClick={() => onOpenLightbox(["https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80"], 0)}
+              onClick={() => onOpenLightbox(["https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80"], 0)}
             />
 
             <div className="space-y-6">
               <span className="text-xs font-label uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">
-                MICHELIN-INSPIRED CUISINE
+                AUTHENTIC MULTI-CUISINE
               </span>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-                The Golden Tomahawk & Artisanal Lounge
+                Mughlai, Biryani & Chinese Delicacies
               </h2>
 
               <p className="text-sm text-[#c4c7c7] font-label leading-relaxed">
-                Indulge in 45-day dry-aged wagyu encrusted in 24-karat gold leaf, wild-caught Chilean sea bass, and handcrafted cocktail elixirs infused with Dom Pérignon reduction.
+                Indulge in authentic Dum Biryani, Galouti Kebabs, Murgh Butter Masala, Paneer Lababdar, Hakka Noodles and Italian pasta, freshly prepared by expert chefs in Hajipur.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-2">

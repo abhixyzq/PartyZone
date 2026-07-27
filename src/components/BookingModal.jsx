@@ -26,7 +26,7 @@ export default function BookingModal({ isOpen, onClose, initialType = 'room', in
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitted(true);
-    showToast(`Reservation confirmed for ${name || 'VIP Guest'}! Our Butler Concierge will contact you shortly.`, 'success');
+    showToast(`Reservation confirmed for ${name || 'Guest'}! Our front desk team will contact you shortly.`, 'success');
   };
 
   const handleReset = () => {
@@ -162,7 +162,7 @@ export default function BookingModal({ isOpen, onClose, initialType = 'room', in
                     >
                       {ROOMS_DATA.map((room) => (
                         <option key={room.id} value={room.id}>
-                          {room.name} — ${room.price}/night ({room.capacity})
+                          {room.name} — ₹{room.price}/night ({room.capacity})
                         </option>
                       ))}
                     </select>
@@ -368,13 +368,13 @@ export default function BookingModal({ isOpen, onClose, initialType = 'room', in
 
                 <div>
                   <label className="block text-xs font-label uppercase tracking-wider text-gray-400 mb-1">
-                    Special Requests & Butler Instructions
+                    Special Requests & Instructions
                   </label>
                   <textarea
                     rows={2}
                     value={specialRequests}
                     onChange={(e) => setSpecialRequests(e.target.value)}
-                    placeholder="e.g. Chilled Dom Pérignon upon arrival, dietary allergies, champagne toast..."
+                    placeholder="e.g. Extra bed request, early check-in time, dietary preferences..."
                     className="w-full bg-[#141313] border border-white/20 rounded-lg px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37]"
                   />
                 </div>

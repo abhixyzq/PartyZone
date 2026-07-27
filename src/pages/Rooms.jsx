@@ -9,10 +9,10 @@ export default function Rooms({ onOpenBooking, onOpenLightbox }) {
   const [filterCategory, setFilterCategory] = useState('all');
 
   const categories = [
-    { id: 'all', label: 'All Accommodations' },
-    { id: 'penthouse', label: 'Penthouse Suites' },
-    { id: 'party-villas', label: 'Celebration Villas' },
-    { id: 'suites', label: 'Executive Suites' }
+    { id: 'all', label: 'All Rooms' },
+    { id: 'deluxe', label: 'Deluxe Rooms' },
+    { id: 'executive', label: 'Executive Rooms' },
+    { id: 'family', label: 'Family Rooms & Suites' }
   ];
 
   const filteredRooms = filterCategory === 'all'
@@ -25,13 +25,13 @@ export default function Rooms({ onOpenBooking, onOpenLightbox }) {
       {/* Header Banner */}
       <MotionReveal className="text-center max-w-3xl mx-auto space-y-4">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/60 border border-[#D4AF37]/40 text-xs font-label uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
-          <Crown className="w-3.5 h-3.5" /> LUXURY SANCTUARIES
+          <Crown className="w-3.5 h-3.5" /> CLEAN & COMFORTABLE ACCOMMODATIONS
         </span>
         <h1 className="font-serif text-4xl sm:text-6xl font-extrabold text-white">
-          Unrivaled Accommodations
+          Comfortable Rooms & Suites
         </h1>
         <p className="text-sm sm:text-base text-[#c4c7c7] font-serif italic leading-relaxed">
-          Designed for absolute privacy, acoustic perfection, and uncompromising elegance. Every penthouse features 24/7 personal butler service and dedicated celebration spaces.
+          Well-appointed AC rooms in Hajipur equipped with modern amenities, free high-speed Wi-Fi, LED TVs, 24/7 hot water, and prompt room service for family & business guests.
         </p>
       </MotionReveal>
 
@@ -74,7 +74,7 @@ export default function Rooms({ onOpenBooking, onOpenLightbox }) {
                       {room.name}
                     </h3>
                     <div className="text-right">
-                      <span className="font-serif text-3xl font-extrabold text-[#D4AF37]">${room.price}</span>
+                      <span className="font-serif text-3xl font-extrabold text-[#D4AF37]">₹{room.price}</span>
                       <span className="block text-[11px] text-gray-400 font-label">{room.period}</span>
                     </div>
                   </div>
@@ -102,7 +102,7 @@ export default function Rooms({ onOpenBooking, onOpenLightbox }) {
                   {/* Amenities List */}
                   <div className="space-y-2">
                     <span className="text-[11px] font-label uppercase tracking-widest text-[#D4AF37] font-semibold">
-                      Suite Luxuries Included:
+                      Room Amenities Included:
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-label text-gray-300">
                       {room.amenities.map((item, i) => (
@@ -122,7 +122,7 @@ export default function Rooms({ onOpenBooking, onOpenLightbox }) {
                     variant="gold"
                     className="w-full py-3.5"
                   >
-                    RESERVE SUITE
+                    RESERVE ROOM
                   </MagneticButton>
                 </div>
 
@@ -132,23 +132,23 @@ export default function Rooms({ onOpenBooking, onOpenLightbox }) {
         ))}
       </div>
 
-      {/* Butler Service VIP Banner */}
+      {/* Front Desk VIP Banner */}
       <MotionReveal delay={0.2}>
         <div className="glass-card rounded-3xl p-8 sm:p-12 border border-[#D4AF37]/40 flex flex-col md:flex-row items-center justify-between gap-8 bg-gradient-to-r from-[#1c1b1b] via-[#201f1f] to-[#141313]">
           <div className="space-y-3 max-w-2xl">
             <span className="text-xs font-label uppercase tracking-[0.2em] text-[#D4AF37] font-bold flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4" /> 24/7 DEDICATED CONCIERGE
+              <ShieldCheck className="w-4 h-4" /> 24/7 FRONT DESK & RECEPTION
             </span>
-            <h3 className="font-serif text-3xl font-bold text-white">Need Customized Suite Arrangements?</h3>
+            <h3 className="font-serif text-3xl font-bold text-white">Need Group Room Booking or Special Requests?</h3>
             <p className="text-xs sm:text-sm text-[#c4c7c7] font-label leading-relaxed">
-              Our Chief Butler will pre-stock your private bar with your vintage of choice, coordinate private DJ setups, or arrange helicopter transport.
+              Our front desk desk team will assist you with group family stays, wedding banquet accommodations, early check-in, and custom dining orders.
             </p>
           </div>
 
           <MagneticButton onClick={() => onOpenBooking('room')} variant="gold">
             <span className="flex items-center gap-2">
               <PhoneCall className="w-4 h-4" />
-              <span>CONTACT BUTLER</span>
+              <span>CONTACT FRONT DESK</span>
             </span>
           </MagneticButton>
         </div>
